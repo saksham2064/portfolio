@@ -812,7 +812,7 @@ export default function Page() {
 
       {/* Tool Card */}
       <a
-        href="https://saksham-paudel.com.np"
+        href="https://tools.saksham-paudel.com.np"
         target="_blank"
         rel="noopener noreferrer"
         className="block p-6 transition-all duration-300 bg-gray-800 border border-gray-700 group rounded-2xl hover:border-orange-400"
