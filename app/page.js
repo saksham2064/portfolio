@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Wrench, ExternalLink  } from 'lucide-react';
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState('about');
@@ -19,17 +19,10 @@ export default function Page() {
     { name: 'Mobile App Development', percentage: 50 }
   ];
 
-  const projects = [
-    { title: 'eBidhyalaya', category: 'Web development', link: '#' },
-    { title: 'GuffGPT', category: 'Artificial Intelligence (AI)', link: 'https://guffgpt.com' }
-  ];
-
-  const categories = ['All', 'Artificial Intelligence (AI)', 'Web development'];
-
-  const filteredProjects =
-    selectedCategory === 'All'
-      ? projects
-      : projects.filter((p) => p.category === selectedCategory);
+  // const projects = [
+  //   { title: 'eBidhyalaya', category: 'Web development', link: '#' },
+  //   { title: 'GuffGPT', category: 'Artificial Intelligence (AI)', link: 'https://guffgpt.com' }
+  // ];
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -37,18 +30,18 @@ export default function Page() {
   };
 
   return (
-    <div className="min-h-screen p-6 text-white bg-gradient-to-br from-gray-900 via-gray-800 to-black">
-      <div className="relative flex flex-col gap-6 lg:flex-row max-w-7xl mx-auto h-[calc(100vh-3rem)]">
+    <div className="min-h-screen p-3 text-white sm:p-4 lg:p-6 bg-gradient-to-br from-gray-900 via-gray-800 to-black">
+      <div className="relative flex flex-col gap-4 sm:gap-6 lg:flex-row max-w-7xl mx-auto min-h-[calc(100vh-1.5rem)] lg:h-[calc(100vh-3rem)]">
 
         {/* Background Glow */}
         <div className="absolute inset-0 -z-10 blur-3xl opacity-20 bg-gradient-to-r from-orange-500 via-purple-500 to-blue-500"></div>
 
         {/* LEFT SIDEBAR */}
-        <aside className="overflow-y-auto border shadow-2xl lg:w-80 xl:w-96 bg-gray-800/60 backdrop-blur-xl border-gray-700/40 rounded-3xl shadow-black/40">
-          <div className="p-8 space-y-8">
+        <aside className="w-full border shadow-2xl lg:w-80 xl:w-96 lg:shrink-0 lg:overflow-y-auto bg-gray-800/60 backdrop-blur-xl border-gray-700/40 rounded-3xl shadow-black/40">
+          <div className="p-5 space-y-6 sm:p-8 sm:space-y-8">
 
             <div className="text-center">
-              <div className="flex items-center justify-center w-40 h-40 mx-auto text-5xl font-bold rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600">
+              <div className="flex items-center justify-center mx-auto text-4xl font-bold w-28 h-28 sm:w-40 sm:h-40 sm:text-5xl rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600">
                 SP
               </div>
               <h1 className="mt-6 text-2xl font-bold">Saksham Paudel</h1>
@@ -99,16 +92,16 @@ export default function Page() {
         </aside>
 
         {/* RIGHT CONTENT */}
-        <main className="flex-1 overflow-y-auto border shadow-2xl bg-gray-800/60 backdrop-blur-xl border-gray-700/40 rounded-3xl shadow-black/40">
-          <div className="p-8 lg:p-10">
+        <main className="w-full min-w-0 flex-1 min-h-[60vh] lg:min-h-0 lg:overflow-y-auto border shadow-2xl bg-gray-800/60 backdrop-blur-xl border-gray-700/40 rounded-3xl shadow-black/40">
+          <div className="p-5 sm:p-6 lg:p-8 xl:p-10">
 
             {/* NAVIGATION */}
-            <nav className="flex gap-4 mb-10">
-              {['about', 'resume', 'projects', 'contact'].map((tab) => (
+            <nav className="flex flex-wrap gap-2 mb-8 sm:gap-3 lg:gap-4 sm:mb-10">
+              {['about', 'resume', 'projects', 'tools', 'contact'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-6 py-2 rounded-xl capitalize ${
+                  className={`px-3 sm:px-5 lg:px-6 py-2 text-sm sm:text-base rounded-xl capitalize transition-colors ${
                     activeTab === tab
                       ? 'bg-orange-500'
                       : 'bg-gray-700 hover:bg-gray-600'
@@ -802,6 +795,54 @@ export default function Page() {
                 </form>
               </div>
             )}
+
+
+           {/* TOOLS */}
+{activeTab === 'tools' && (
+  <div className="space-y-8">
+    <div>
+      <h2 className="text-3xl font-bold text-orange-400">My Tools</h2>
+      <p className="mt-2 text-gray-400">
+        A collection of useful tools and web applications I've built
+        to make everyday tasks easier.
+      </p>
+    </div>
+
+    <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+
+      {/* Tool Card */}
+      <a
+        href="https://saksham-paudel.com.np"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block p-6 transition-all duration-300 bg-gray-800 border border-gray-700 group rounded-2xl hover:border-orange-400"
+      >
+        <div className="flex items-center justify-between mb-4">
+          <div className="p-3 bg-orange-500/10 rounded-xl">
+            <Wrench className="w-6 h-6 text-orange-400" />
+          </div>
+
+          <ExternalLink className="w-5 h-5 text-gray-500 transition group-hover:text-orange-400" />
+        </div>
+
+        <h3 className="mb-2 text-xl font-semibold text-white">
+          Saksham Tools
+        </h3>
+
+        <p className="text-sm leading-relaxed text-gray-400">
+          Explore a collection of handy online tools designed
+          to simplify tasks, improve productivity, and make
+          everyday digital work easier.
+        </p>
+
+        <span className="inline-block mt-5 text-sm font-medium text-orange-400">
+          Explore Tools →
+        </span>
+      </a>
+
+    </div>
+  </div>
+)}
 
           </div>
         </main>
