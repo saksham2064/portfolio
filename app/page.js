@@ -41,11 +41,17 @@ export default function Page() {
           <div className="p-5 space-y-6 sm:p-8 sm:space-y-8">
 
             <div className="text-center">
-              <div className="flex items-center justify-center mx-auto text-4xl font-bold w-28 h-28 sm:w-40 sm:h-40 sm:text-5xl rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600">
-                SP
-              </div>
+             <div className="mx-auto overflow-hidden w-28 h-28 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600">
+  <img 
+    src="/logo2.png" 
+    alt="logo, featuring the brand name and a clean, confident professional design" 
+    className="object-cover w-full h-full"
+  />
+</div>
+
+
               <h1 className="mt-6 text-2xl font-bold">Saksham Paudel</h1>
-              <p className="mt-2 text-sm text-orange-400">FullStack Developer</p>
+              <p className="mt-2 text-sm text-orange-400">FullStack Developer | Flutter Mobile App </p>
             </div>
 
              <div className="space-y-4">
@@ -56,7 +62,7 @@ export default function Page() {
                 <div className="flex-1 min-w-0">
                   <p className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Email</p>
                   <a href="mailto:[email protected]" className="text-sm break-all transition-colors hover:text-orange-400">
-                    talktome@skmcreativestudio.com
+                    sakshampaudel58@gmail.com
                   </a>
                 </div>
               </div>
@@ -68,7 +74,7 @@ export default function Page() {
                 <div className="flex-1 min-w-0">
                   <p className="mb-1 text-xs tracking-wide text-gray-400 uppercase">Phone</p>
                   <a href="tel:+9779815210614" className="text-sm transition-colors hover:text-orange-400">
-                    +977 9705078465
+                    +977 9761489588
                   </a>
                 </div>
               </div>
@@ -605,6 +611,7 @@ export default function Page() {
   ],
   link: "https://github.com/saksham2064/ecommerce-app",
   status: 'Repository Project',
+  image: "/projects/ecommerce.png",
   icon: '🛒',
 },
        {
@@ -620,6 +627,7 @@ export default function Page() {
   ],
   link: "https://github.com/saksham2064/savemoney",
   status: 'Personal Project',
+  image: "/projects/savemoney.png",
   icon: '💰',
 },
       {
@@ -635,6 +643,7 @@ export default function Page() {
   ],
   link: "https://github.com/saksham2064/college-finder",
   status: 'Personal Project',
+  image: "/projects/ecommerce.png",
   icon: '🎓',
 },
       ];
@@ -646,88 +655,92 @@ export default function Page() {
               (project) => project.category === selectedCategory
             );
 
-      return (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+     
 
-          {filteredProjects.map((project, idx) => (
-            <div
-              key={project.title}
-              className="relative p-6 overflow-hidden transition-all duration-300 border border-gray-700/60 bg-gray-800/60 rounded-2xl backdrop-blur-md hover:border-orange-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/5 animate-fadeIn"
-              style={{ animationDelay: `${0.1 * idx}s` }}
-            >
+return (
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    {filteredProjects.map((project, idx) => (
+      <div
+        key={project.title}
+        className="relative overflow-hidden transition-all duration-300 border group border-gray-700/60 bg-gray-800/60 rounded-2xl hover:border-orange-500/50 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/5 animate-fadeIn"
+        style={{ animationDelay: `${0.1 * idx}s` }}
+      >
+      
+{/* PROJECT PREVIEW IMAGE */}
+<div className="relative flex items-center justify-center w-full h-40 overflow-hidden sm:h-44 bg-gray-900/80">
+  {project.image ? (
+    <img
+      src={project.image}
+      alt={`${project.title} preview`}
+      className="object-contain w-full h-full p-2 transition-transform duration-500 group-hover:scale-105"
+    />
+  ) : (
+    <div className="flex items-center justify-center w-full h-full text-5xl text-gray-500">
+      {project.icon}
+    </div>
+  )}
 
-              {/* DECORATIVE BACKGROUND */}
-              <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-orange-500/5 blur-3xl" />
+  {/* PROJECT STATUS */}
+  <span className="absolute px-3 py-1 text-xs text-orange-400 border rounded-full top-3 right-3 bg-gray-900/90 border-orange-500/30 backdrop-blur-md">
+    {project.status}
+  </span>
+</div>
 
-              {/* PROJECT TOP */}
-              <div className="relative flex items-start justify-between mb-7">
 
-                <div className="flex items-center justify-center text-3xl border w-14 h-14 rounded-xl bg-gray-700/60 border-gray-600/40">
-                  {project.icon}
-                </div>
+        {/* PROJECT DETAILS */}
+        <div className="p-6">
 
-                <span className="px-3 py-1 text-xs text-orange-400 border rounded-full bg-orange-500/10 border-orange-500/20">
-                  {project.status}
-                </span>
+          {/* CATEGORY */}
+          <p className="mb-2 text-xs font-medium tracking-wider text-orange-400 uppercase">
+            {project.category}
+          </p>
 
-              </div>
+          {/* TITLE */}
+          <h3 className="mb-3 text-xl font-semibold text-white transition group-hover:text-orange-400">
+            {project.title}
+          </h3>
 
-              {/* PROJECT INFORMATION */}
-              <div className="relative">
+          {/* DESCRIPTION */}
+          <p className="text-sm leading-relaxed text-gray-400">
+            {project.description}
+          </p>
 
-                <p className="mb-2 text-xs font-medium tracking-wider text-orange-400 uppercase">
-                  {project.category}
-                </p>
+          {/* TECHNOLOGIES */}
+          <div className="flex flex-wrap gap-2 mt-6">
+            {project.technologies.map((tech) => (
+              <span
+                key={tech}
+                className="px-3 py-1.5 text-xs text-gray-300 bg-gray-700/70 border border-gray-600/40 rounded-lg"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
 
-                <h3 className="mb-3 text-xl font-semibold text-white transition group-hover:text-orange-400">
-                  {project.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-gray-400">
-                  {project.description}
-                </p>
-
-                {/* TECHNOLOGIES */}
-                <div className="flex flex-wrap gap-2 mt-6">
-
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1.5 text-xs text-gray-300 bg-gray-700/70 border border-gray-600/40 rounded-lg"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-
-                </div>
-
-                {/* PROJECT LINK */}
-                <div className="pt-5 mt-6 border-t border-gray-700/70">
-
-                  {project.link ? (
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-medium text-orange-400 transition hover:text-orange-300"
-                    >
-                      Visit Project
-                      <span>↗</span>
-                    </a>
-                  ) : (
-                    <span className="text-sm text-gray-500">
-                      Project details coming soon
-                    </span>
-                  )}
-
-                </div>
-
-              </div>
-            </div>
-          ))}
-
+          {/* PROJECT LINK */}
+          <div className="pt-5 mt-6 border-t border-gray-700/70">
+            {project.link ? (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-orange-400 transition hover:text-orange-300"
+              >
+                Visit Project <span>↗</span>
+              </a>
+            ) : (
+              <span className="text-sm text-gray-500">
+                Project details coming soon
+              </span>
+            )}
+          </div>
         </div>
-      );
+      </div>
+    ))}
+  </div>
+);
+
+
     })()}
 
     {/* BOTTOM NOTE */}
