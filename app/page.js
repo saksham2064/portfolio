@@ -2,6 +2,12 @@
 
 import { useState } from 'react';
 import { Mail, Phone, MapPin, Send, Wrench, ExternalLink  } from 'lucide-react';
+import {
+  FaLinkedin,
+  FaGithub,
+  FaBehance,
+  FaInstagram,
+} from "react-icons/fa";
 
 export default function Page() {
   const [activeTab, setActiveTab] = useState('about');
@@ -38,7 +44,7 @@ export default function Page() {
 
         {/* LEFT SIDEBAR */}
         <aside className="w-full border shadow-2xl lg:w-80 xl:w-96 lg:shrink-0 lg:overflow-y-auto bg-gray-800/60 backdrop-blur-xl border-gray-700/40 rounded-3xl shadow-black/40">
-          <div className="p-5 space-y-6 sm:p-8 sm:space-y-8">
+          <div className="p-4 space-y-4 sm:p-5 sm:space-y-5">
 
             <div className="text-center">
              <div className="mx-auto overflow-hidden w-28 h-28 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600">
@@ -50,8 +56,58 @@ export default function Page() {
 </div>
 
 
-              <h1 className="mt-6 text-2xl font-bold">Saksham Paudel</h1>
-              <p className="mt-2 text-sm text-orange-400">FullStack Developer | Flutter Mobile App </p>
+               <h1 className="mt-6 text-2xl font-bold">Saksham Paudel</h1>
+  <p className="mt-2 text-sm text-orange-400">
+    FullStack Developer | Flutter Mobile App Developer
+  </p>
+  <div className="flex justify-center gap-4 mt-5">
+
+  {/* LinkedIn */}
+  <a
+    href="https://www.linkedin.com/in/saksham777/"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn"
+    className="flex items-center justify-center w-11 h-11 text-[#0A66C2] transition-all duration-300 bg-gray-700/40 border border-gray-600/40 rounded-xl hover:bg-[#0A66C2] hover:text-white hover:-translate-y-1 hover:shadow-lg"
+  >
+    <FaLinkedin size={21} />
+  </a>
+
+  {/* GitHub */}
+  <a
+    href="https://github.com/saksham2064"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="GitHub"
+    className="flex items-center justify-center text-white transition-all duration-300 border w-11 h-11 bg-gray-700/40 border-gray-600/40 rounded-xl hover:bg-white hover:text-gray-900 hover:-translate-y-1 hover:shadow-lg"
+  >
+    <FaGithub size={21} />
+  </a>
+
+  {/* Behance */}
+  <a
+    href="https://www.behance.net/sakshampaudel7"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Behance"
+    className="flex items-center justify-center w-11 h-11 text-[#1769FF] transition-all duration-300 bg-gray-700/40 border border-gray-600/40 rounded-xl hover:bg-[#1769FF] hover:text-white hover:-translate-y-1 hover:shadow-lg"
+  >
+    <FaBehance size={21} />
+  </a>
+
+  {/* Instagram */}
+  <a
+    // href="https://www.instagram.com/YOUR-USERNAME"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram"
+    className="flex items-center justify-center w-11 h-11 text-[#E4405F] transition-all duration-300 bg-gray-700/40 border border-gray-600/40 rounded-xl hover:bg-[#E4405F] hover:text-white hover:-translate-y-1 hover:shadow-lg"
+  >
+    <FaInstagram size={21} />
+  </a>
+
+</div>
+
             </div>
 
              <div className="space-y-4">
@@ -90,7 +146,7 @@ export default function Page() {
               </div>
             </div>
 
-            <button className="w-full py-3 font-medium rounded-xl bg-gradient-to-r from-orange-500 to-orange-600">
+            <button className="w-full py-2.5 text-sm font-medium rounded-xl bg-gradient-to-r from-orange-500 to-orange-600">
               Download CV
             </button>
 
