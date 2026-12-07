@@ -48,11 +48,7 @@ export default function Page() {
 
             <div className="text-center">
              <div className="mx-auto overflow-hidden w-28 h-28 sm:w-40 sm:h-40 rounded-3xl bg-gradient-to-br from-orange-400 to-orange-600">
-  // <img 
-  //   // src="/logo2.png" 
-  //   alt="logo, featuring the brand name and a clean, confident professional design" 
-  //   className="object-cover w-full h-full"
-  // />
+  
 </div>
 
 
