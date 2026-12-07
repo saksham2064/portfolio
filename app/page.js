@@ -272,12 +272,12 @@ export default function Page() {
           {
             title: "Shree Bhanu Jana Secondary School",
             subtitle: "Grade 12 – Civil Engineering",
-            years: "Completion year to be confirmed",
+            years: "2022 – 2024",
           },
           {
             title: "Shree Bhanu Jana Secondary School",
             subtitle: "Secondary Education Examination (SEE) – Civil Engineering",
-            years: "2016 – 2024",
+            years: "2016 – 2022",
           },
           // {
           //   title: "IT Academy Taplejung",
